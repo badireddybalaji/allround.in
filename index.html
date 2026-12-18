@@ -4,54 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALLROUND.IN - Everything Around You</title>
+<title>ALLROUND.IN | Everything Around You</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-header{background:#152b50;color:white;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:29px}
-header p{margin:8px 0 0;color:#dce6f5}
-main{max-width:850px;margin:auto;padding:18px}
-input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:18px}
-h2{font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:white;padding:20px 10px;border-radius:14px;text-align:center;box-shadow:0 2px 9px #0000000c}
-.item span{font-size:28px;display:block;margin-bottom:9px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fc;color:#17243b}
+header{background:#101f3b;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#55c5ff}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#102344,#1765a0);color:white;text-align:center;padding:65px 18px}
+.hero h1{font-size:36px;margin-bottom:14px}
+.hero p{color:#dceaff;font-size:16px;margin-bottom:25px}
+.search{max-width:550px;margin:auto;display:flex;background:white;border-radius:12px;padding:6px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
+.search button{background:#1684d5;color:white;border:0;border-radius:8px;padding:12px 18px}
+main{max-width:1100px;margin:auto;padding:35px 18px}
+.heading{margin-bottom:20px}
+.heading h2{font-size:24px}
+.heading p{color:#718096;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{background:white;padding:25px 12px;text-align:center;border-radius:15px;box-shadow:0 3px 14px #1023440c;cursor:pointer;transition:.2s}
+.item:hover{transform:translateY(-4px);box-shadow:0 8px 20px #10234418}
+.item span{font-size:34px;display:block;margin-bottom:12px}
 .item b{font-size:15px}
-footer{text-align:center;padding:25px;color:#64748b}
+.item p{font-size:12px;color:#7b8799;margin-top:7px}
+.empty{display:none;padding:20px;text-align:center;color:#718096}
+footer{background:#101f3b;color:white;text-align:center;padding:28px 15px;margin-top:35px}
+footer p{margin:8px;font-size:13px;color:#c8d5e8}
+@media(max-width:650px){
+header{padding:18px}
+nav a{margin-left:0;margin-right:13px}
+.hero h1{font-size:29px}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.item{padding:22px 8px}
+}
 </style>
 </head>
 <body>
 <header>
-<h1>🌍 ALLROUND.IN</h1>
-<p>Everything Around You!</p>
+<div class="logo">ALLROUND<span>.IN</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Explore</a>
+<a href="#about">About</a>
+</nav>
 </header>
-<main>
-<input id="search" placeholder="🔍 Search anything..." oninput="searchItems()">
-<h2>Explore Categories</h2>
-<div class="grid" id="categories">
-<div class="item"><span>🛍️</span><b>Shopping</b></div>
-<div class="item"><span>🍔</span><b>Food</b></div>
-<div class="item"><span>🎓</span><b>Education</b></div>
-<div class="item"><span>💼</span><b>Jobs</b></div>
-<div class="item"><span>🏥</span><b>Healthcare</b></div>
-<div class="item"><span>🚆</span><b>Travel</b></div>
-<div class="item"><span>🏨</span><b>Hotels</b></div>
-<div class="item"><span>📱</span><b>Technology</b></div>
-<div class="item"><span>🎬</span><b>Entertainment</b></div>
-<div class="item"><span>🏠</span><b>Real Estate</b></div>
-<div class="item"><span>🏦</span><b>Finance</b></div>
-<div class="item"><span>⚽</span><b>Sports</b></div>
+<section class="hero">
+<h1>Everything Around You!</h1>
+<p>Discover services, products and opportunities in one place.</p>
+<div class="search">
+<input id="search" placeholder="Search anything..." oninput="searchItems()">
+<button onclick="searchItems()">Search</button>
 </div>
+</section>
+<main id="categories">
+<div class="heading">
+<h2>Explore All Categories</h2>
+<p>Everything you need, organized in one place.</p>
+</div>
+<div class="grid" id="grid">
+<div class="item"><span>🛍️</span><b>Shopping</b><p>Discover products</p></div>
+<div class="item"><span>🍔</span><b>Food</b><p>Food and restaurants</p></div>
+<div class="item"><span>🎓</span><b>Education</b><p>Learn and grow</p></div>
+<div class="item"><span>💼</span><b>Jobs</b><p>Career opportunities</p></div>
+<div class="item"><span>🏥</span><b>Healthcare</b><p>Health services</p></div>
+<div class="item"><span>🚆</span><b>Travel</b><p>Explore places</p></div>
+<div class="item"><span>🏨</span><b>Hotels</b><p>Find accommodation</p></div>
+<div class="item"><span>📱</span><b>Technology</b><p>Digital world</p></div>
+<div class="item"><span>🎬</span><b>Entertainment</b><p>Movies and fun</p></div>
+<div class="item"><span>🏠</span><b>Real Estate</b><p>Homes and property</p></div>
+<div class="item"><span>🏦</span><b>Finance</b><p>Money services</p></div>
+<div class="item"><span>⚽</span><b>Sports</b><p>Sports and fitness</p></div>
+</div>
+<p class="empty" id="empty">No matching categories found.</p>
 </main>
-<footer>© 2026 ALLROUND.IN | Everything Around You</footer>
+<footer id="about">
+<h3>ALLROUND.IN</h3>
+<p>Everything Around You!</p>
+<p>© 2026 ALLROUND.IN. All rights reserved.</p>
+</footer>
 <script>
 function searchItems(){
-let value=document.getElementById('search').value.toLowerCase();
+const value=document.getElementById('search').value.toLowerCase();
+let count=0;
 document.querySelectorAll('.item').forEach(item=>{
-item.style.display=item.innerText.toLowerCase().includes(value)?'block':'none';
+const match=item.innerText.toLowerCase().includes(value);
+item.style.display=match?'block':'none';
+if(match)count++;
 });
+document.getElementById('empty').style.display=count?'none':'block';
 }
 </script>
 </body>
 </html>
+
