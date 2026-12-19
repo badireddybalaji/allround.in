@@ -4,97 +4,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALLROUND.IN | Everything Around You</title>
+<title>ALLROUND.IN</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fc;color:#17243b}
-header{background:#101f3b;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#55c5ff}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{background:linear-gradient(120deg,#102344,#1765a0);color:white;text-align:center;padding:65px 18px}
-.hero h1{font-size:36px;margin-bottom:14px}
-.hero p{color:#dceaff;font-size:16px;margin-bottom:25px}
-.search{max-width:550px;margin:auto;display:flex;background:white;border-radius:12px;padding:6px}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
-.search button{background:#1684d5;color:white;border:0;border-radius:8px;padding:12px 18px}
-main{max-width:1100px;margin:auto;padding:35px 18px}
-.heading{margin-bottom:20px}
-.heading h2{font-size:24px}
-.heading p{color:#718096;margin-top:7px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.item{background:white;padding:25px 12px;text-align:center;border-radius:15px;box-shadow:0 3px 14px #1023440c;cursor:pointer;transition:.2s}
-.item:hover{transform:translateY(-4px);box-shadow:0 8px 20px #10234418}
-.item span{font-size:34px;display:block;margin-bottom:12px}
-.item b{font-size:15px}
-.item p{font-size:12px;color:#7b8799;margin-top:7px}
-.empty{display:none;padding:20px;text-align:center;color:#718096}
-footer{background:#101f3b;color:white;text-align:center;padding:28px 15px;margin-top:35px}
-footer p{margin:8px;font-size:13px;color:#c8d5e8}
-@media(max-width:650px){
-header{padding:18px}
-nav a{margin-left:0;margin-right:13px}
-.hero h1{font-size:29px}
-.grid{grid-template-columns:repeat(2,1fr);gap:12px}
-.item{padding:22px 8px}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233d}
+header{background:#101d38;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:30px}
+main{max-width:650px;margin:30px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:16px;box-shadow:0 5px 25px #0001}
+h2{text-align:center}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{padding:13px;border:0;border-radius:8px;background:#1769e0;color:white;font-size:16px;cursor:pointer}
+.full{width:100%;margin-top:10px}
+.switch{background:#e9f0ff;color:#1455ae}
+#message{text-align:center;margin-top:12px;color:#c0392b;overflow-wrap:anywhere}
+#account{display:none;text-align:center}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.category{background:white;padding:20px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #0001}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">ALLROUND<span>.IN</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Explore</a>
-<a href="#about">About</a>
-</nav>
+<h1>ALLROUND.IN</h1>
+<p>Everything Around You</p>
 </header>
-<section class="hero">
-<h1>Everything Around You!</h1>
-<p>Discover services, products and opportunities in one place.</p>
-<div class="search">
-<input id="search" placeholder="Search anything..." oninput="searchItems()">
-<button onclick="searchItems()">Search</button>
+
+<main>
+<div class="card" id="auth">
+<h2 id="heading">Welcome Back</h2>
+<p style="text-align:center">Login or create your account</p>
+
+<form id="authForm">
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+<button class="full" type="submit" id="submitBtn">Login</button>
+</form>
+
+<button class="full switch" id="switchBtn" type="button">Create New Account</button>
+<p id="message"></p>
 </div>
-</section>
-<main id="categories">
-<div class="heading">
-<h2>Explore All Categories</h2>
-<p>Everything you need, organized in one place.</p>
+
+<div id="account">
+<h2>Welcome to ALLROUND.IN!</h2>
+<p id="userEmail"></p>
+<button id="logoutBtn">Logout</button>
+<h2>Explore Categories</h2>
 </div>
-<div class="grid" id="grid">
-<div class="item"><span>🛍️</span><b>Shopping</b><p>Discover products</p></div>
-<div class="item"><span>🍔</span><b>Food</b><p>Food and restaurants</p></div>
-<div class="item"><span>🎓</span><b>Education</b><p>Learn and grow</p></div>
-<div class="item"><span>💼</span><b>Jobs</b><p>Career opportunities</p></div>
-<div class="item"><span>🏥</span><b>Healthcare</b><p>Health services</p></div>
-<div class="item"><span>🚆</span><b>Travel</b><p>Explore places</p></div>
-<div class="item"><span>🏨</span><b>Hotels</b><p>Find accommodation</p></div>
-<div class="item"><span>📱</span><b>Technology</b><p>Digital world</p></div>
-<div class="item"><span>🎬</span><b>Entertainment</b><p>Movies and fun</p></div>
-<div class="item"><span>🏠</span><b>Real Estate</b><p>Homes and property</p></div>
-<div class="item"><span>🏦</span><b>Finance</b><p>Money services</p></div>
-<div class="item"><span>⚽</span><b>Sports</b><p>Sports and fitness</p></div>
+
+<div class="categories">
+<div class="category">🛍️ Shopping</div>
+<div class="category">📚 Education</div>
+<div class="category">🍔 Food</div>
+<div class="category">🚗 Travel</div>
+<div class="category">💼 Jobs</div>
+<div class="category">🏥 Health</div>
+<div class="category">🎬 Entertainment</div>
+<div class="category">📱 Technology</div>
+<div class="category">🏠 Home Services</div>
+<div class="category">💰 Finance</div>
+<div class="category">⚽ Sports</div>
+<div class="category">🌍 More</div>
 </div>
-<p class="empty" id="empty">No matching categories found.</p>
 </main>
-<footer id="about">
-<h3>ALLROUND.IN</h3>
-<p>Everything Around You!</p>
-<p>© 2026 ALLROUND.IN. All rights reserved.</p>
-</footer>
-<script>
-function searchItems(){
-const value=document.getElementById('search').value.toLowerCase();
-let count=0;
-document.querySelectorAll('.item').forEach(item=>{
-const match=item.innerText.toLowerCase().includes(value);
-item.style.display=match?'block':'none';
-if(match)count++;
-});
-document.getElementById('empty').style.display=count?'none':'block';
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyA07fJBBITt1k0puEGKsxkU2lBu-u3hn4",
+authDomain: "allround-in.firebaseapp.com",
+projectId: "allround-in",
+storageBucket: "allround-in.firebasestorage.app",
+messagingSenderId: "1097415285891",
+appId: "1:1097415285891:web:6604d90d6ac92ca25e8fb6",
+measurementId: "G-YHE8XQKXL3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let signup = false;
+
+const form = document.getElementById("authForm");
+const message = document.getElementById("message");
+
+document.getElementById("switchBtn").onclick = function(){
+signup = !signup;
+
+document.getElementById("heading").textContent =
+signup ? "Create Account" : "Welcome Back";
+
+document.getElementById("submitBtn").textContent =
+signup ? "Sign Up" : "Login";
+
+document.getElementById("switchBtn").textContent =
+signup ? "Back to Login" : "Create New Account";
+
+message.textContent = "";
+};
+
+form.onsubmit = async function(e){
+e.preventDefault();
+
+message.textContent = "Please wait...";
+
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+try {
+if(signup){
+await createUserWithEmailAndPassword(auth,email,password);
+} else {
+await signInWithEmailAndPassword(auth,email,password);
 }
+} catch(error) {
+message.textContent = error.message;
+}
+};
+
+document.getElementById("logoutBtn").onclick = async function(){
+try {
+await signOut(auth);
+} catch(error) {
+message.textContent = error.message;
+}
+};
+
+onAuthStateChanged(auth,function(user){
+
+document.getElementById("auth").style.display =
+user ? "none" : "block";
+
+document.getElementById("account").style.display =
+user ? "block" : "none";
+
+if(user){
+document.getElementById("userEmail").textContent = user.email;
+}
+
+});
 </script>
+
 </body>
 </html>
-
