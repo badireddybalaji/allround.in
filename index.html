@@ -113,6 +113,19 @@ document.getElementById("auth").style.display = user ? "none" : "block";
 document.getElementById("account").style.display = user ? "block" : "none";
 if(user) document.getElementById("userEmail").textContent = user.email;
 });
+<script>
+function openShopping() {
+  document.body.innerHTML = `
+    <h2>🛍️ All Round Shopping</h2>
+    <div class="category">👕 Men & Women Clothing</div>
+    <div class="category">📱 Mobiles & Electronics</div>
+    <div class="category">👟 Shoes & Watches</div>
+    <div class="category">💄 Beauty & Personal Care</div>
+    <div class="category">🏠 Home & Kitchen</div>
+    <div class="category">🎒 Accessories</div>
+    <button onclick="location.reload()">Back to Home</button>
+  `;
+}
 </script>
 </body>
 </html>
