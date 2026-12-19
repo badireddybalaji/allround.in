@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>all-round.in — Everything Around You</title>
+<style>
+:root{--navy:#10233f;--orange:#ff8a24;--muted:#68758a;--bg:#f5f7fb;--line:#e7ebf2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#17243a}
+header{background:var(--navy);color:white;padding:18px 16px 24px;border-radius:0 0 24px 24px}
+.wrap{max-width:920px;margin:auto}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.5px}.logo{width:38px;height:38px;background:var(--orange);color:#10233f;border-radius:12px;display:grid;place-items:center;font-weight:900}
+.tag{color:#dce5f2;font-size:13px;margin:7px 0 18px}.location{font-size:13px;color:#dce5f2;margin-bottom:10px}
+.search{display:flex;background:white;border-radius:14px;padding:4px;gap:6px}.search input{min-width:0;flex:1;border:0;outline:0;padding:12px;font-size:15px}.search button{border:0;background:var(--orange);color:#17243a;border-radius:11px;padding:0 16px;font-weight:700}
+main{padding:20px 15px 90px}.section{max-width:920px;margin:0 auto 24px}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.heading h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 8px;text-align:center;cursor:pointer;min-height:94px}.cat .emoji{font-size:25px;display:block;margin-bottom:8px}.cat span:last-child{font-size:12px;font-weight:700}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:8px 13px;font-size:12px;color:#33445c;cursor:pointer}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}.card .pic{height:74px;border-radius:11px;background:#fff0df;display:grid;place-items:center;font-size:32px;margin-bottom:11px}.card h3{font-size:14px;margin:0 0 5px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}.tagline{font-size:10px;background:#eef5ff;color:#24528c;padding:5px 8px;border-radius:20px;display:inline-block}
+.notice{background:#fff8ed;border:1px solid #ffe2bd;padding:12px;border-radius:12px;color:#76501f;font-size:12px;line-height:1.45}
+footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.nav{max-width:920px;width:100%;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:#66748a;font-size:11px;display:grid;gap:3px;justify-items:center}.nav b{font-size:19px}.nav button.selected{color:var(--orange);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:24px}
+@media(min-width:650px){header{padding:24px 28px 30px}.categories{grid-template-columns:repeat(6,1fr)}.cards{grid-template-columns:repeat(3,1fr)}main{padding-top:26px}.cat{min-height:108px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">AR</div> all-round.in</div>
+  <div class="tag">Everything Around You.</div>
+  <div class="location">📍 Discover places across India · <strong id="cityLabel">Choose your city</strong></div>
+  <div class="search"><input id="search" placeholder="Search food, shops, hospitals, parks..." aria-label="Search places"><button id="searchBtn">Search</button></div>
+</div></header>
+<main>
+<section class="section">
+  <div class="heading"><h2>Explore categories</h2><span class="hint">Find what you need</span></div>
+  <div class="categories" id="categories"></div>
+</section>
+<section class="section">
+  <div class="heading"><h2>Discover nearby</h2><span class="hint">Demo listings</span></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Food">Food</button><button class="chip" data-filter="Shopping">Shopping</button><button class="chip" data-filter="Rooms">Rooms</button><button class="chip" data-filter="Parks">Parks</button><button class="chip" data-filter="Hospitals">Hospitals</button>
+  </div>
+  <div class="cards" id="cards" style="margin-top:12px"></div>
+</section>
+<section class="section">
+  <div class="heading"><h2>Offers around you</h2><span class="hint">Coming soon</span></div>
+  <div class="notice">Local shop and mall offers will appear here after businesses submit verified deals. No sample discount is presented as a real offer.</div>
+</section>
+</main>
+<footer><div class="nav"><button class="selected"><b>⌂</b>Home</button><button><b>⌕</b>Explore</button><button><b>♡</b>Saved</button><button><b>◎</b>Profile</button></div></footer>
+<script>
+const categories=[
+ ['🛍️','Shopping'],['🍛','Food'],['☕','Morning Tiffin'],['🛏️','Rooms'],['🏥','Hospitals'],['🧭','Journey Plans'],
+ ['📍','Nearby Places'],['🏷️','Offers'],['🌳','Parks'],['🧸','Children Toys'],['📚','Books'],['＋','More']
+];
+const demo=[
+ {icon:'🥞',name:'Breakfast & tiffin spots',type:'Food',desc:'Find idli, dosa, poori and local breakfast places.'},
+ {icon:'🛒',name:'Local shopping stores',type:'Shopping',desc:'Explore nearby shops and compare store details.'},
+ {icon:'🏨',name:'Budget stays',type:'Rooms',desc:'Discover hotels and rooms for your journey.'},
+ {icon:'🌿',name:'Parks and gardens',type:'Parks',desc:'Find outdoor spaces and family-friendly places.'},
+ {icon:'⚕️',name:'Hospitals and clinics',type:'Hospitals',desc:'Find healthcare facilities and contact details.'},
+ {icon:'🗺️',name:'Plan a journey',type:'Journey',desc:'Organise destinations, routes and trip ideas.'}
+];
+const cats=document.getElementById('categories'),cards=document.getElementById('cards');
+categories.forEach(([emoji,name])=>{const b=document.createElement('button');b.className='cat';b.innerHTML=`<span class="emoji">${emoji}</span><span>${name}</span>`;b.onclick=()=>{document.getElementById('search').value=name;render(name)};cats.appendChild(b)});
+function render(filter='All',query=''){
+ const matches=demo.filter(x=>(filter==='All'||x.type===filter|| (filter==='Food'&&x.type==='Food')) && (x.name+' '+x.desc+' '+x.type).toLowerCase().includes(query.toLowerCase()));
+ cards.innerHTML='';
+ if(!matches.length){cards.innerHTML='<div class="empty">No matching demo categories. Try another search.</div>';return}
+ matches.forEach(x=>{const d=document.createElement('article');d.className='card';d.innerHTML=`<div class="pic">${x.icon}</div><h3>${x.name}</h3><p>${x.desc}</p><span class="tagline">Demo category · ${x.type}</span>`;cards.appendChild(d)});
+}
+document.querySelectorAll('.chip').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(btn.dataset.filter,document.getElementById('search').value)});
+function search(){render('All',document.getElementById('search').value)}
+document.getElementById('searchBtn').onclick=search;document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+const city=prompt('Which city would you like to explore? (You can change this later)','Hyderabad');if(city)document.getElementById('cityLabel').textContent=city;
+render();
+</script>
+</body></html>
