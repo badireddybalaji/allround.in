@@ -24,34 +24,28 @@ button{padding:13px;border:0;border-radius:8px;background:#1769e0;color:white;fo
 </style>
 </head>
 <body>
-
 <header>
 <h1>ALLROUND.IN</h1>
 <p>Everything Around You</p>
 </header>
-
 <main>
 <div class="card" id="auth">
 <h2 id="heading">Welcome Back</h2>
 <p style="text-align:center">Login or create your account</p>
-
 <form id="authForm">
 <input id="email" type="email" placeholder="Email address" required>
 <input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
 <button class="full" type="submit" id="submitBtn">Login</button>
 </form>
-
 <button class="full switch" id="switchBtn" type="button">Create New Account</button>
 <p id="message"></p>
 </div>
-
 <div id="account">
 <h2>Welcome to ALLROUND.IN!</h2>
 <p id="userEmail"></p>
 <button id="logoutBtn">Logout</button>
 <h2>Explore Categories</h2>
 </div>
-
 <div class="categories">
 <div class="category">🛍️ Shopping</div>
 <div class="category">📚 Education</div>
@@ -67,17 +61,9 @@ button{padding:13px;border:0;border-radius:8px;background:#1769e0;color:white;fo
 <div class="category">🌍 More</div>
 </div>
 </main>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
 apiKey: "AIzaSyA07fJBBITt1k0puEGKsxkU2lBu-u3hn4",
@@ -85,75 +71,46 @@ authDomain: "allround-in.firebaseapp.com",
 projectId: "allround-in",
 storageBucket: "allround-in.firebasestorage.app",
 messagingSenderId: "1097415285891",
-appId: "1:1097415285891:web:6604d90d6ac92ca25e8fb6",
-measurementId: "G-YHE8XQKXL3"
+appId: "1:7415285891:web:6604d90d6ac92ca25e8fb6"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
 let signup = false;
-
 const form = document.getElementById("authForm");
 const message = document.getElementById("message");
 
-document.getElementById("switchBtn").onclick = function(){
+document.getElementById("switchBtn").onclick = () => {
 signup = !signup;
-
-document.getElementById("heading").textContent =
-signup ? "Create Account" : "Welcome Back";
-
-document.getElementById("submitBtn").textContent =
-signup ? "Sign Up" : "Login";
-
-document.getElementById("switchBtn").textContent =
-signup ? "Back to Login" : "Create New Account";
-
+document.getElementById("heading").textContent = signup ? "Create Account" : "Welcome Back";
+document.getElementById("submitBtn").textContent = signup ? "Sign Up" : "Login";
+document.getElementById("switchBtn").textContent = signup ? "Back to Login" : "Create New Account";
 message.textContent = "";
 };
 
-form.onsubmit = async function(e){
+form.onsubmit = async (e) => {
 e.preventDefault();
-
 message.textContent = "Please wait...";
-
 const email = document.getElementById("email").value;
 const password = document.getElementById("password").value;
-
 try {
-if(signup){
-await createUserWithEmailAndPassword(auth,email,password);
-} else {
-await signInWithEmailAndPassword(auth,email,password);
-}
+if (signup) await createUserWithEmailAndPassword(auth,email,password);
+else await signInWithEmailAndPassword(auth,email,password);
 } catch(error) {
 message.textContent = error.message;
 }
 };
 
-document.getElementById("logoutBtn").onclick = async function(){
-try {
-await signOut(auth);
-} catch(error) {
-message.textContent = error.message;
-}
+document.getElementById("logoutBtn").onclick = async () => {
+try { await signOut(auth); }
+catch(error) { message.textContent = error.message; }
 };
 
-onAuthStateChanged(auth,function(user){
-
-document.getElementById("auth").style.display =
-user ? "none" : "block";
-
-document.getElementById("account").style.display =
-user ? "block" : "none";
-
-if(user){
-document.getElementById("userEmail").textContent = user.email;
-}
-
+onAuthStateChanged(auth, user => {
+document.getElementById("auth").style.display = user ? "none" : "block";
+document.getElementById("account").style.display = user ? "block" : "none";
+if(user) document.getElementById("userEmail").textContent = user.email;
 });
 </script>
-
 </body>
 </html>
-<!-- LOGIN TEST -->
