@@ -1,4 +1,3 @@
-
 {
   "name": "All Round In",
   "short_name": "All Round",
@@ -6,5 +5,11 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
-  "description": "All Round In - Everything in one app"
+  "icons": [
+    {
+      "src": "/file_000000008c28821184af53d00fcc4fd2.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
