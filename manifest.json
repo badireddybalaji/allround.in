@@ -1,0 +1,10 @@
+
+{
+  "name": "All Round In",
+  "short_name": "All Round",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "description": "All Round In - Everything in one app"
+}
