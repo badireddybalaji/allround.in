@@ -126,6 +126,26 @@ function openShopping() {
     <button onclick="location.reload()">Back to Home</button>
   `;
 }
+  function openShopping() {
+  const categories = [
+    "👕 Men & Women Clothing",
+    "📱 Mobiles & Electronics",
+    "👟 Shoes & Watches",
+    "💄 Beauty & Personal Care",
+    "🏠 Home & Kitchen",
+    "🎒 Accessories"
+  ];
+
+  const content = document.querySelector("main");
+
+  if (content) {
+    content.innerHTML = `
+      <h2>🛍️ All Round Shopping</h2>
+      ${categories.map(item => `<div class="category">${item}</div>`).join("")}
+      <button onclick="location.reload()">Back to Home</button>
+    `;
+  }
+  }
 </script>
 </body>
 </html>
